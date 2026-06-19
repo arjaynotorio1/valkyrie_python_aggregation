@@ -1,0 +1,27 @@
+# iGaming Aggregator - Example configuration
+# Copy to config.yml and adjust for your environment
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  # Operator API (used by casino/operator)
+  operator_prefix: "/operator"
+  # Provider-facing routes prefix (callbacks/webhooks from game providers)
+  provider_prefix: "/provider"
+
+# Player Account Management (PAM) - wallet/balance backend
+pam:
+  type: "generic_http"  # or "mock" for testing
+  base_url: "http://pam:9000"
+  timeout_seconds: 10
+
+# Enabled game providers (each has operator + provider routes)
+providers:
+  - name: "evolution"
+    enabled: true
+    config:
+      api_url: "https://api.evolution.example.com"
+      api_key: "${EVOLUTION_API_KEY}"
+  - name: "example"  # example provider for development
+    enabled: true
+    config: {}

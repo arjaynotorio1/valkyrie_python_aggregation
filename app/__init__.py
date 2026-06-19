@@ -1,0 +1,1 @@
+# iGaming Aggregator - FastAPI application

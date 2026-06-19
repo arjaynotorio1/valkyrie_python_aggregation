@@ -1,0 +1,16 @@
+# Default config: mock PAM + example provider (no external services)
+server:
+  host: "0.0.0.0"
+  port: 8000
+  operator_prefix: "/operator"
+  provider_prefix: "/provider"
+
+pam:
+  type: "mock"
+  base_url: "http://localhost:9000"
+  timeout_seconds: 10
+
+providers:
+  - name: "example"
+    enabled: true
+    config: {}
